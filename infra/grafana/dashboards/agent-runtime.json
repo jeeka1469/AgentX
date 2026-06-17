@@ -1,0 +1,35 @@
+{
+  "title": "Agent Runtime Metrics",
+  "panels": [
+    {
+      "title": "Task throughput",
+      "type": "timeseries",
+      "targets": [{"expr": "rate(agent_tasks_total[5m])"}]
+    },
+    {
+      "title": "P95 latency per node",
+      "type": "timeseries",
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(agent_task_duration_seconds_bucket[5m])) by (le, node_name))"}]
+    },
+    {
+      "title": "Active tasks gauge",
+      "type": "stat",
+      "targets": [{"expr": "agent_active_tasks"}]
+    },
+    {
+      "title": "LLM token burn rate",
+      "type": "timeseries",
+      "targets": [{"expr": "rate(llm_tokens_total[5m])"}]
+    },
+    {
+      "title": "Tool call success rate",
+      "type": "timeseries",
+      "targets": [{"expr": "rate(tool_calls_total{status=\"success\"}[5m])"}]
+    },
+    {
+      "title": "Critic pass rate",
+      "type": "timeseries",
+      "targets": [{"expr": "rate(critic_decisions_total{decision=\"pass\"}[1h])"}]
+    }
+  ]
+}

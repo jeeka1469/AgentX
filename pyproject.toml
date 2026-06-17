@@ -1,0 +1,52 @@
+[tool.poetry]
+name = "AgentX"
+version = "0.1.0"
+description = "Autonomous Research Agent Runtime"
+authors = ["User <user@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+# Core
+langgraph = "^0.6"
+langchain-groq = "^0.2"
+langchain-core = "^0.3"
+langchain-community = "^0.3"
+
+# API
+fastapi = "^0.115"
+uvicorn = {extras = ["standard"], version = "^0.32"}
+pydantic = "^2.9"
+pydantic-settings = "^2.6"
+
+# Memory
+langgraph-checkpoint-postgres = "^2.0"
+psycopg = {extras = ["binary", "pool"], version = "^3.2"}
+redis = {extras = ["asyncio"], version = "^5.2"}
+
+# Tools
+tavily-python = "^0.5"
+httpx = "^0.27"
+
+# Observability
+opentelemetry-api = "^1.27"
+opentelemetry-sdk = "^1.27"
+opentelemetry-instrumentation-fastapi = "^0.48b0"
+opentelemetry-instrumentation-httpx = "^0.48b0"
+opentelemetry-exporter-otlp-proto-grpc = "^1.27"
+prometheus-fastapi-instrumentator = "^7.0"
+prometheus-client = "^0.21"
+
+# Logging
+structlog = "^24.4"
+
+# Fix for OpenTelemetry pkg_resources error
+setuptools = "<70.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+pytest-asyncio = "^0.24"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
